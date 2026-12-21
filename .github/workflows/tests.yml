@@ -1,0 +1,24 @@
+name: Stage 01A tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    env:
+      LC_ALL: C
+      LANGUAGE: C
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Stage 01A contract and regression suite
+        run: python -B -m tests.stage1a_runner
